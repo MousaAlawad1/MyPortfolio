@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+/* ===== UKIJ Qara Arabic Font ===== */
+@font-face {
+  font-family: "UKIJ Qara";
+  src: url("https://www.ukij.org/fonts/fonts/UKIJQara.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UKIJ Qara";
+  src: url("https://www.ukij.org/fonts/fonts/UKIJQara_B.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Backgrounds - Dark (default) */
+  --color-bg-primary: #0A0A0A;
+  --color-bg-secondary: #111111;
+  --color-bg-card: #161616;
+  --color-bg-elevated: #1C1C1C;
+
+  /* Accent */
+  --color-accent-gold: #C9A96E;
+  --color-accent-pale: #E8D5B0;
+  --color-hover-gold: #C9A96E1A;
+  --color-border-gold: #C9A96E40;
+
+  /* Text */
+  --color-text-primary: #F0EDE8;
+  --color-text-secondary: #B8B4AE;
+  --color-text-muted: #7A7570;
+
+  /* Borders */
+  --color-border: #2A2520;
+  --color-border-subtle: #1E1E1E;
+
+  /* Code syntax */
+  --color-code-blue: #58A6FF;
+  --color-code-green: #3FB950;
+  --color-code-orange: #F78166;
+  --color-code-purple: #BC8CFF;
+
+  /* Semantic */
+  --color-success: #3FB950;
+  --color-warning: #D29922;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", "Courier New", monospace;
+  --font-arabic: "UKIJ Qara", "IBM Plex Sans Arabic", "Noto Sans Arabic", "Tahoma", sans-serif;
+
+  /* Geometry */
+  --radius-btn: 2px;
+  --radius-card: 4px;
+  --radius-lg: 8px;
+
+  /* Layout */
+  --section-padding: 140px 60px;
+  --content-max-width: 1320px;
+  --nav-height: 72px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.4s ease;
+  --transition-reveal: 0.6s ease-out;
+}
+
+/* ===== Light Mode ===== */
+[data-theme="light"] {
+  --color-bg-primary: #F7F5F2;
+  --color-bg-secondary: #EDEAE5;
+  --color-bg-card: #FFFFFF;
+  --color-bg-elevated: #F0EDE8;
+
+  --color-accent-gold: #A8893E;
+  --color-accent-pale: #C9A96E;
+  --color-hover-gold: #A8893E1A;
+  --color-border-gold: #A8893E40;
+
+  --color-text-primary: #1A1814;
+  --color-text-secondary: #4A4640;
+  --color-text-muted: #8A8578;
+
+  --color-border: #D5D0C8;
+  --color-border-subtle: #E8E4DE;
+
+  --color-code-blue: #0550AE;
+  --color-code-green: #116329;
+  --color-code-orange: #BC4C00;
+  --color-code-purple: #8250DF;
+
+  --color-success: #1A7F37;
+  --color-warning: #9A6700;
+}
+
+/* ===== Arabic Font Support ===== */
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+}
+
+html[lang="ar"] .font-serif {
+  font-family: var(--font-arabic);
+}
+
+html[lang="ar"] .font-mono {
+  font-family: var(--font-arabic);
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4 {
+  font-family: var(--font-arabic);
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.75;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background-color: var(--color-accent-gold);
+  color: var(--color-bg-primary);
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--color-accent-gold);
+  outline-offset: 3px;
+  border-radius: var(--radius-btn);
+}
+
+/* Skip to content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom cursor */
+.custom-cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-accent-gold);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--color-accent-gold);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+  transform: translate(-50%, -50%);
+  opacity: 0.5;
+}
+
+.custom-cursor-ring.hovering {
+  width: 48px;
+  height: 48px;
+  opacity: 0.8;
+  border-color: var(--color-accent-pale);
+}
+
+@media (pointer: coarse) {
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: none !important;
+  }
+}
+
+/* Dot grid background */
+.dot-grid {
+  background-image: radial-gradient(circle, var(--color-text-muted) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+  opacity: 0.04;
+}
+
+/* Gold shimmer animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-bg-card) 25%, var(--color-bg-elevated) 50%, var(--color-bg-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Scroll reveal */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal-section.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
